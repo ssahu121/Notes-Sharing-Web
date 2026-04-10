@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | NoteShareWeb</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="logo-icon">{||}</span>
+                <span class="logo-text">NoteShareWeb</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#notes">Notes</a></li>
+                <li><a href="index.html#contact">Contact Us</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn-outline">Login</a>
+                <a href="signup.html" class="btn-outline">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p>Join the community and start sharing knowledge.</p>
+            <form id="signupForm">
+    <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" id="signupName" placeholder="Enter your name" required>
+    </div>
+    <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+    </div>
+    <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="signupPassword" placeholder="Create a password" required>
+    </div>
+    <button type="submit" class="btn-auth-submit">Register Now</button>
+</form>
+            <p class="auth-switch">Already have an account? <a href="login.html">Login here</a></p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand">
+                    <span class="logo-icon">{||}</span>
+                    <span class="logo-text">NoteShareWeb</span>
+                </div>
+                <p>Sharing knowledge to empower every learner. Get the notes you need, share the notes you have.</p>
+                <div class="social-icons">
+                    <a href="#"><span>IG</span></a>
+                    <a href="#"><span>TW</span></a>
+                    <a href="#"><span>LI</span></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#">Browse Notes</a></li>
+                    <li><a href="#">Upload Center</a></li>
+                    <li><a href="#">Top Contributors</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Stay Hustling</h4>
+                <p>Get notified when new notes are added.</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GetThatDoc. Built for Learners by Learners.</p>
+        </div>
+    </footer>
+
+    <script>
+document.getElementById('signupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('signupName').value;
+    const email = document.getElementById('signupEmail').value;
+    const pass = document.getElementById('signupPassword').value;
+
+    // Check if user already exists
+    if(localStorage.getItem(email)) {
+        alert("This email is already registered! Please Login.");
+        window.location.href = 'login.html';
+        return;
+    }
+
+    // User data object
+    const userData = {
+        name: name,
+        email: email,
+        password: pass
+    };
+
+    // Save user data using email as key
+    localStorage.setItem(email, JSON.stringify(userData));
+
+    alert("Signup Successful! Now please login.");
+    window.location.href = 'login.html';
+});
+</script>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Resources | NoteShareWeb</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* General Layout */
+        body { background-color: #fbfbfb; }
+        .resource-section { padding: 50px 20px; max-width: 1200px; margin: 0 auto; }
+        
+        /* Headers and Sections */
+        .section-header { margin-bottom: 30px; border-left: 5px solid #f39c12; padding-left: 15px; }
+        
+        /* Grid Container */
+        .grid-container { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 50px;
+        }
+
+        /* Note Cards */
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover { transform: translateY(-5px); border-color: #f39c12; }
+        .card h3 { font-size: 1.2rem; margin-bottom: 8px; color: #000; }
+        
+        .card-meta { font-size: 0.85rem; color: #666; margin-bottom: 15px; line-height: 1.6; }
+        .uploader-name { font-weight: 600; color: #333; }
+
+        .card-actions { display: flex; gap: 10px; margin-top: 15px; }
+        
+        .btn-sm { 
+            flex: 1; padding: 10px; text-align: center; border-radius: 6px; 
+            text-decoration: none; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none;
+        }
+        
+        .view-btn { background: #eee; color: #333; }
+        .download-btn { background: #f39c12; color: white; }
+        
+        .delete-btn {
+            position: absolute; top: 15px; right: 15px;
+            background: none; border: none; color: #ff4757;
+            font-size: 1.2rem; cursor: pointer; opacity: 0.6;
+            transition: 0.3s;
+        }
+        .delete-btn:hover { opacity: 1; }
+/* Floating se hata kar normal button banane ke liye */
+.upload-floating-btn {
+    position: absolute;   /* fixed ko absolute karein */
+    top: 0;               /* Parent container ke top par */
+    right: 0;             /* Right side mein */
+    background: #000;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;   /* Thoda kam round, professional look ke liye */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.upload-floating-btn:hover {
+    background: #f39c12;
+    transform: translateY(-2px);
+}
+        
+        /* --- Upload Modal (Popup) Styling --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none; /* Hidden by default */
+            justify-content: center; align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white; padding: 40px;
+            border-radius: 20px; width: 90%; max-width: 500px;
+            position: relative; animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute; top: 15px; right: 20px;
+            font-size: 1.5rem; cursor: pointer; color: #64748b;
+        }
+
+        .modal-content h2 { margin-bottom: 10px; font-size: 1.8rem; }
+        .modal-content p { color: #64748b; margin-bottom: 25px; }
+
+        .input-group { text-align: left; margin-bottom: 18px; }
+        .input-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; color: #333; }
+        
+        .input-group input, .input-group select {
+            width: 100%; padding: 12px;
+            border: 1px solid #e2e8f0; border-radius: 8px;
+            font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        
+        .input-group input:focus { border-color: #f39c12; }
+
+        .btn-submit-upload {
+            width: 100%; background: #f39c12; color: white;
+            padding: 14px; border: none; border-radius: 8px;
+            font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 10px;
+        }
+        .btn-submit-upload:hover { background: #e67e22; }
+
+        /* Navbar User Info (Visible after login) */
+        #user-info { display: none; align-items: center; gap: 15px; font-size: 0.9rem;}
+        .user-name { color: #f39c12; font-weight: 600; }
+        .logout-link { color: #ff4757; cursor: pointer; text-decoration: none;}
+
+        /* Empty State */
+        .empty-state { text-align: center; color: #888; padding: 50px; grid-column: 1 / -1;}
+        .social-icons a {
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 24px; /* Adjust size here */
+    color: #333;      /* Default icon color */
+    transition: 0.3s;
+}
+
+/* Hover effects */
+.social-icons a:hover {
+    color: #0077b5;   /* Example: LinkedIn Blue */
+    transform: scale(1.2);
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="brand" onclick="location.href='index.html'" style="cursor:pointer">
+                <span class="logo-icon">{||}</span>
+                <span class="logo-text">NotesShareWeb</span>
+            </div>
+            
+            <div id="user-info">
+                <span class="user-name">Hello, <span id="display-name">User</span></span>
+                <span class="logout-link" onclick="logout()">Logout</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="resource-section">
+    <div style="position: relative; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        
+        <h2 class="section-header" style="margin-bottom: 0;">Shared Resource Hub</h2>
+        
+        <a href="#" class="upload-floating-btn" id="open-upload-modal">+ Upload New Document</a>
+        
+    </div>
+
+    <div class="grid-container" id="all-notes-list">
+        <div class="empty-state">No notes uploaded yet. Click below to add one!</div>
+    </div>
+</main>
+
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-upload-modal">&times;</span>
+            <h2>Upload Note</h2>
+            <p>Fill in the details to share your resource.</p>
+            
+            <form id="uploadForm">
+                <div class="input-group">
+                    <label>Document Title</label>
+                    <input type="text" id="docTitle" placeholder="e.g., Data Structures Notes" required>
+                </div>
+                <div class="input-group">
+                    <label>Subject</label>
+                    <input type="text" id="docSubject" placeholder="e.g., Computer Science" required>
+                </div>
+                <div class="input-group">
+                    <label>Specific Topic</label>
+                    <input type="text" id="docTopic" placeholder="e.g., Binary Trees & Graphs" required>
+                </div>
+                <div class="input-group">
+                    <label>Select File</label>
+                    <input type="file" id="docFile" required>
+                </div>
+                <button type="submit" class="btn-submit-upload">Upload & Share</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand">
+                    <span class="logo-icon">{||}</span>
+                    <span class="logo-text">NoteShareWeb</span>
+                </div>
+                <p>Sharing knowledge to empower every learner. Get the notes you need, share the notes you have.</p>
+               <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#">Browse Notes</a></li>
+                    <li><a href="#">Upload Center</a></li>
+                    <li><a href="#">Top Contributors</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Stay Hustling</h4>
+                <p>Get notified when new notes are added.</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NotesShareWeb. Built for Learners by Learners.</p>
+        </div>
+    </footer>
+
+   <script>
+    if (!localStorage.getItem('userName')) {
+    window.location.href = 'login.html';
+}
+    // Check Login State and Load Notes
+    const loggedInUser = localStorage.getItem('userName');
+    const NOTES_STORAGE_KEY = 'noteShareWeb_notes';
+    const allNotesList = document.getElementById('all-notes-list');
+    const modal = document.getElementById('uploadModal');
+
+    window.onload = function() {
+        if (!loggedInUser) {
+            alert("Please login to access this page.");
+            window.location.href = 'login.html';
+            return;
+        }
+
+        // Show User Name
+        document.getElementById('display-name').innerText = loggedInUser;
+        document.getElementById('user-info').style.display = 'flex';
+
+        // Load Existing Notes from Storage
+        loadNotes();
+    }
+
+    function logout() {
+        localStorage.removeItem('userName'); 
+        window.location.href = 'index.html';
+    }
+
+    // --- Modal Logic ---
+    const openBtn = document.getElementById('open-upload-modal');
+    const closeBtn = document.getElementById('close-upload-modal');
+
+    openBtn.onclick = (e) => { e.preventDefault(); modal.style.display = 'flex'; }
+    closeBtn.onclick = () => { modal.style.display = 'none'; }
+    window.onclick = (e) => { if(e.target == modal) modal.style.display = 'none'; }
+
+    // --- Notes Management Logic ---
+    function loadNotes() {
+        const storedNotes = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY)) || [];
+        
+        if (storedNotes.length === 0) {
+            allNotesList.innerHTML = '<div class="empty-state">No notes uploaded yet. Click below to add one!</div>';
+            return;
+        }
+
+        allNotesList.innerHTML = ''; 
+
+        storedNotes.forEach(note => {
+            const noteCard = document.createElement('div');
+            noteCard.className = 'card';
+            
+            const isUploader = (note.uploader === loggedInUser);
+            const deleteBtnHtml = isUploader ? `<button class="delete-btn" onclick="deleteNote('${note.id}')">&times;</button>` : '';
+
+            noteCard.innerHTML = `
+                ${deleteBtnHtml}
+                <h3>${note.title}</h3>
+                <p class="card-meta">
+                    <strong>Subject:</strong> ${note.subject}<br>
+                    <strong>Topic:</strong> ${note.topic}<br>
+                    Uploaded by: <span class="uploader-name">${note.uploader}</span>
+                </p>
+                <div class="card-actions">
+                    <button class="btn-sm view-btn" onclick="viewRealFile('${note.id}')">View</button>
+                    <a href="${note.fileData || '#'}" download="${note.title}" class="btn-sm download-btn">Download</a>
+                </div>
+            `;
+            allNotesList.appendChild(noteCard);
+        });
+    }
+
+    // --- Upload Form Submission Logic (Updated for Real File) ---
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const title = document.getElementById('docTitle').value;
+        const subject = document.getElementById('docSubject').value;
+        const topic = document.getElementById('docTopic').value;
+        const fileInput = document.getElementById('docFile');
+
+        if (fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            // File ko Base64 string mein convert karna
+            reader.onload = function(event) {
+                const newNote = {
+                    id: 'note_' + Date.now(),
+                    title: title,
+                    subject: subject,
+                    topic: topic,
+                    uploader: loggedInUser,
+                    fileData: event.target.result, // Asli file data
+                    fileType: file.type
+                };
+
+                let existingNotes = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY)) || [];
+                existingNotes.push(newNote);
+                
+                try {
+                    localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(existingNotes));
+                    alert("Notes Uploaded Successfully!");
+                    document.getElementById('uploadForm').reset();
+                    modal.style.display = 'none'; 
+                    loadNotes();
+                } catch (err) {
+                    alert("File too large for local storage! Try a smaller PDF.");
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // --- Real View Logic ---
+    function viewRealFile(noteId) {
+        const storedNotes = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY)) || [];
+        const note = storedNotes.find(n => n.id === noteId);
+        
+        if (note && note.fileData) {
+            const newWindow = window.open();
+            // Nayi tab mein file content dikhana
+            newWindow.document.write(`<iframe src="${note.fileData}" frameborder="0" style="border:0; width:100%; height:100%;" allowfullscreen></iframe>`);
+        } else {
+            alert("File content not found!");
+        }
+    }
+
+    // --- Delete Logic ---
+    function deleteNote(noteId) {
+        if (!confirm("Are you sure you want to delete this note?")) return;
+
+        let existingNotes = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY)) || [];
+        existingNotes = existingNotes.filter(note => note.id !== noteId);
+        
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(existingNotes));
+        loadNotes();
+        alert("Note Deleted Successfully.");
+    }
+    
+</script>
+</body>
+</html>

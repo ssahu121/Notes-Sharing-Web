@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotesShareWeb | Hello Learners</title>
+    <link rel="icon" type="image/x-icon" href="url.JPG">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="logo-icon">{||}</span>
+                <span class="logo-text">NotesShareWeb</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#team">Our Team</a></li>
+                <li><a href="login.html">Notes</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+            
+            <div class="auth-buttons" id="navAuthSection">
+                <a href="login.html" class="btn-outline">Login</a>
+                <a href="signup.html" class="btn-outline">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+    <section class="slider-container">
+        <div class="slider">
+            <div class="slide active" style="background-color: #e0f2fe;">
+                <div class="slide-content">
+                    <h2>Hey, do you have some interesting notes to share?</h2>
+                    <p>Click the below button to help learners by uploading your notes,</p>
+                    <a href="login.html" class="btn-upload">Upload Notes</a>
+                </div>
+                <img src="https://img.freepik.com/free-photo/row-colorful-books-shelf_23-2148882701.jpg" alt="Books"
+                    class="slide-bg-img">
+            </div>
+
+            <div class="slide" style="background-color: #e2e1d7;">
+                <div class="slide-content">
+                    <h2>Getting every notes is just one click away,</h2>
+                    <p>Click below to get notes related to any field</p>
+                    <a href="login.html" class="btn-upload">Get Notes</a>
+                </div>
+                <img src="https://img.freepik.com/free-photo/stack-books-table_23-2148827231.jpg" alt="Stack"
+                    class="slide-bg-img-right">
+            </div>
+        </div>
+
+        <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="next" onclick="moveSlide(1)">&#10095;</button>
+
+        <div class="dots-container">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+        </div>
+    </section>
+
+    <section class="team-section" id="team">
+        <h2 class="section-header" style="text-align: center;">Meet Our Team</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="member-img">
+                    <img src="photo.jpg" alt="Team Member">
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/shivam-sahu-808394281/">Linked<span>In</span></a>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h3>Shivam Sahu</h3>
+                    <p class="role">CO-FOUNDER</p>
+                    <p class="bio">Expert in Frontend & Backend architecture.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="member-img">
+                    <img src="sid.jpeg" alt="Team Member">
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/siddhant-asthana-044ab12b7?utm_source=share_via&utm_content=profile&utm_medium=member_android">Linked<span>In</span></a>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h3>Sidhant Ashthana</h3>
+                    <p class="role">CO-FOUNDER</p>
+                    <p class="bio">Creative mind behind the modern design.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="member-img">
+                    <img src="shivam.JPG" alt="Team Member">
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/shivamshukla73?utm_source=share_via&utm_content=profile&utm_medium=member_ios">Linked<span>In</span></a>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h3>Shivam Shukla</h3>
+                    <p class="role">CO-FOUNDER</p>
+                    <p class="bio">Managing resources and documentation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-header">
+                <span class="tagline">Our Mission</span>
+                <h1>Empowering Learners Through <span class="highlight">Shared Knowledge</span></h1>
+                <p class="description">
+                    NotesSharWeb was born out of a simple idea: No student should struggle because they lack the right
+                    resources.
+                    We are a community-driven platform where "hustlers" help each other win.
+                </p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>20+</h3>
+                    <p>Notes Uploaded</p>
+                </div>
+                <div class="stat-card">
+                    <h3>10+</h3>
+                    <p>Subject Covered</p>
+                </div>
+                <div class="stat-card">
+                    <h3>1K</h3>
+                    <p>Active Learners</p>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Why We Do This</h2>
+                    <p>Education is expensive, but learning shouldn't be. We believe that when one person takes a great
+                        note, the whole world benefits. Our platform makes it easy to upload, organize, and find the
+                        exact document you need to ace your next exam.</p>
+                    <ul class="features-list">
+                        <li>✅ <strong>Quality Assured:</strong> Community-voted top notes.</li>
+                        <li>✅ <strong>Always Free:</strong> Accessibility is our priority.</li>
+                        <li>✅ <strong>Fast Search:</strong> Find what you need in seconds.</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="https://img.freepik.com/free-vector/online-education-concept-illustration_114360-133.jpg"
+                        alt="About Us Illustration">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2 class="section-header" style="text-align: center;">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-box">
+                    <span class="info-icon">📍</span>
+                    <div>
+                        <h4>Location</h4>
+                        <p>143 Education Hub, New Delhi, India</p>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <span class="info-icon">📧</span>
+                    <div>
+                        <h4>Email</h4>
+                        <p>support@noteshareweb.com</p>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <span class="info-icon">📞</span>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p>+91 96483 88643</p>
+                        <p>+91 73175 11420</p>
+                        <p>+91 93690 72642</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <input type="text" placeholder="Subject" required>
+                    <textarea rows="5" placeholder="How can we help you?" required></textarea>
+                    <button type="submit" class="btn-submit-contact">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand">
+                    <span class="logo-icon">{||}</span>
+                    <span class="logo-text">NoteShareWeb</span>
+                </div>
+                <p>Sharing knowledge to empower every learner. Get the notes you need, share the notes you have.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#">Browse Notes</a></li>
+                    <li><a href="#">Upload Center</a></li>
+                    <li><a href="#">Top Contributors</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Stay Hustling</h4>
+                <p>Get notified when new notes are added.</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 NotesShareWeb. Built for Learners by Learners.</p>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
